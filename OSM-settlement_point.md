@@ -1,3 +1,4 @@
+~~~
 <map>
   <layer>
     <labelitem>name</labelitem>
@@ -21,3 +22,4 @@
     </class>
   </layer>
 </map>
+~~~
