@@ -68,3 +68,8 @@
 ```
 
 3. В модуле, где требуется Lightbox, подключаем CSS-стиль оригинального виджета, новый CSS-стиль и создаем экземпляр расширенного виджета. Полный вариант кода можно найти [тут](https://github.com/nextgis/nextgisweb/commit/22190619e105943f4c7317fc8f88d4a9ff10af61).
+
+## Ссылки
+
+1. [Dojo FAQ: Is there a way to extend a widget’s template (e.g. Dialog)?](https://www.sitepen.com/blog/2013/05/15/faq-edit-widget-template/)
+2. [Extending Dojo dijits to create custom widgets](https://www.ibm.com/developerworks/websphere/techjournal/1209_weller/1209_weller.html)
