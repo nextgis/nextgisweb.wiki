@@ -30,4 +30,6 @@ Thus we will have reserved 1024 addresses for automatic dhcp allocation, on 16 (
 * Every physical host's network will be connected to the others via IP-level routing.
 
 
-===== The other choice would be to assign single homogeneous network to all the set of virtual machine pools and ensure Ethernet-level commutativity. Pros and cons of each are not yet clear to me. Of course we could always just join our /24 subnets in a single commutation domain with no apparent consequence. =====
+===== The other choice would be: =====
+* To assign single homogeneous network to all the set of virtual machine pools and ensure Ethernet-level commutativity. 
+Pros and cons of each are not yet clear to me. Of course we could always just join our /24 subnets in a single commutation domain with no apparent consequence.
