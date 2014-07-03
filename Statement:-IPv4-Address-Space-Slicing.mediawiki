@@ -18,7 +18,11 @@
 * 8 least significant bits will be used as a host identifier,
 
 ===== Slice every /24 subnet in the following fashion: =====
-* addresses of form 00xxxxxx (there's 63 of such, not counting all 0 as a subnet identifier) will be reserved for infrastructure hosts,
+* addresses of form 00xxxxxx (there's 63 of such, not counting all 0 as a subnet identifier) will be reserved for infrastructure hosts, more specifically,
+** gate 192.168.17.1
+** proxy 192.168.17.4
+** dns 192.168.17.6
+** dhcp 192.168.17.7
 * addresses of form 01xxxxxx (there's 64 of such) will be reserved for automatic dhcp allocation,
 * addresses of form 1xxxxxxx (there's 127 of such, not counting the broadcast address 11111111) will be reserved for future use.
 
