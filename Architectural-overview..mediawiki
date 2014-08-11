@@ -6,7 +6,7 @@ The NGW server system consists of the following key items:
 ==== Linux Containers ====
 * Linux Containers (LXC) 1.0 separate running instances. This is kernel technology that's considered (and appears) rather stable. 
 ** LXC makes heavy use of cgroups and all the capabilities cgroups provide are available for the administrator.
-==== Internet connection ===
+==== Internet connection ====
 * Keep in mind that Internet connection (provided via eth driver) is address-translated at least twice, once on the gateway router we control and the second time on the provider's side. All the ports are forwarded from the public address 194.165.0.1 to the router we control, and we forward selected ports on said router to the master. Currently we make use of port 53 TCP/UDP and 80 TCP in this way.
 * Internal IP connection is provided by (slightly doctored) LXC init scripts, which work rather fine, though they are less confirugable than pure, non-ubuntu-wrapped LXC would have been. lxcbr0 interface connects all the containers and we forward selected ports (53 and 80) from the master to certain static IP addresses inside the internal address space.
 * Internal address space is being overseen by dnsmasq daemon on a separate LXC container, the only one with static IP interface configuration. The default dnsmasq on master that goes with default ubuntu-wrapped LXC installation, I chose to disable. IP addresses are distributed according to the guidelines, and some certain addresses (for those machines that the core of the server system consists of and that may be required to be IP-accessible without a NS lookup) are linked to certain special hostnames. Оthers are assigned at random from a range.
