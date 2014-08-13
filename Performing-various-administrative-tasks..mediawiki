@@ -1,0 +1,6 @@
+==== Create new non-instance image. ====
+
+# Run "lvs" to determine what images are available. You would find some that are read-only, these are specifically made such and un-runnable, being only suitable for snapshotting.
+# You would need to run "lxc-genconf.sh A B", where A would be the name you wish for the new container, and B the name of the image determined during the previous step. The script would perform all tasks necessary to prepare a new container identical to image B.
+# You may wish to amend dnsmasq's configuration to assign a static IP address to name A. That's best done through salt state. Don't forget to restart dnsmasq daemon.
+# Feel free to start the container, it will show online shortly.
