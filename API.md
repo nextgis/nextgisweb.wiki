@@ -1,4 +1,4 @@
-NGW sandbox instance - try whatever you like: http://test.gis.to
+NGW sandbox instance - try whatever you like: http://testing.gis.to
 
 # Create resource
 
