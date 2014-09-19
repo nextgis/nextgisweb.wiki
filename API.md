@@ -21,7 +21,7 @@ POST /resource/0/child/
 
 # Delete resource
 
-GUI url: http://testing.gis.to/resource/<resource num>/delete
+GUI url: http://testing.gis.to/resource/RESOURCE_NUM/delete
 
 ```
 DELETE http://<ngw url>/resource/0/child/4
@@ -32,4 +32,4 @@ DELETE http://<ngw url>/resource/0/child/4
 
 # Rename resource
 
-GUI url: http://testing.gis.to/resource/<resource num>/update
+GUI url: http://testing.gis.to/resource/RESOURCE_NUM/update
