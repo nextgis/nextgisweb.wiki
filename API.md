@@ -2,7 +2,14 @@
 ```
 POST /resource/0/child/
 
-{"resource":{"cls":"resource_group","parent":{"id":0},"display_name":"test","keyname":"test_key","description":"qqq"}}
+{"resource":
+  {"cls":"resource_group",
+   "parent":{"id":0},
+   "display_name":"test",
+   "keyname":"test_key",
+   "description":"qqq"
+  }
+}
 ```
 
 # Удалить ресурс
