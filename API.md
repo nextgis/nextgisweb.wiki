@@ -7,7 +7,7 @@ NGW sandbox instance - try whatever you like: http://testing.gis.to
 GUI url: http://testing.gis.to/resource/0/create?cls=resource_group
 
 ```
-POST /resource/0/child/
+POST http://<ngw url>/resource/0/child/
 
 {"resource":
   {"cls":"resource_group",
@@ -18,6 +18,12 @@ POST /resource/0/child/
   }
 }
 ```
+где в POST запросе передается JSON следующего состава:
+* cls - тип (для группы должен быть "resource_group")
+* parent - идентификатор родительского ресурса (должен совпадать с идентификатором в адресе запроса: resource/0 - {"id":0})
+* display_name - имя группы (**обязательно**)
+* keyname - ключ (не обязательно)
+* description - описание, можно использовать html (не обязательно)
 
 # Delete resource
 
