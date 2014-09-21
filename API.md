@@ -67,3 +67,17 @@ PUT http://<ngw url>/resource/7/child/8
 Выполнятеся по аналогии с изменением ресурса. Обязательно необходимо передать настройки досутпа.
 
 TODO:
+
+# Error reporting
+Если в результате запроса была получена ошибка, то код ошибке передается в HTTP коде, а текс в виде Json в теле отвевета
+
+```
+HTTP/1.1 403 Forbidden
+Server: nginx/1.4.6 (Ubuntu)
+Date: Sun, 21 Sep 2014 00:05:31 GMT
+Content-Type: application/json; charset=UTF-8
+Content-Length: 44
+Connection: keep-alive
+
+{"message": "Attribute 'keyname' forbidden"}
+```
