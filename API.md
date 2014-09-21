@@ -1,5 +1,16 @@
 NGW sandbox instance - try whatever you like: http://testing.gis.to
 
+# Resource types
+Типы ресурсов (cls) имеют следующий состав:
+* resource_group
+* postgis_layer
+* wmsserver_service
+* baselayers
+* postgis_connection
+* webmap
+* wfsserver_service
+* vector_layer
+
 # Create resource
 
 ## Group
