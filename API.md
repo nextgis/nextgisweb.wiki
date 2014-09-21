@@ -39,3 +39,31 @@ DELETE http://<ngw url>/resource/0/child/4
 # Rename resource
 
 GUI url: http://testing.gis.to/resource/RESOURCE_NUM/update
+
+```
+PUT http://<ngw url>/resource/7/child/8
+
+{"resource":
+  {"display_name":"test3",
+   "keyname":"qw4",
+   "parent":{"id":7},
+   "permissions":[],
+   "description":"rrr5"}
+}
+```
+где 
+* 7 - идентификатор родительского ресурса
+* 8 - идентификатор ресурса который необходимо изменить
+
+где в PUT запросе передается JSON следующего состава:
+* parent - идентификатор родительского ресурса (должен совпадать с идентификатором в адресе запроса: resource/7 - {"id":7})
+* display_name - новое имя группы
+* keyname - новый ключ
+* description - новое описание, можно использовать html
+* permissions - новые настройки доступа
+
+# Change resource permissions
+
+Выполнятеся по аналогии с изменением ресурса. Обязательно необходимо передать настройки досутпа.
+
+TODO:
