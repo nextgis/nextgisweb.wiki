@@ -95,7 +95,7 @@ Connection: keep-alive
 # Identification
 
 ```
-POST http://<ngw url>//feature_layer/identify
+POST http://<ngw url>/feature_layer/identify
 
 {"srs":3857,
  "geom":"POLYGON((4188625.8318882 7511123.3382522,4188683.1596594 7511123.3382522,4188683.1596594 7511180.6660234,4188625.8318882 7511180.6660234,4188625.8318882 7511123.3382522))",
