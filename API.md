@@ -36,6 +36,40 @@ POST http://<ngw url>/resource/0/child/
 * keyname - ключ (не обязательно)
 * description - описание, можно использовать html (не обязательно)
 
+## PistGIS Connection
+
+```
+POST http://<ngw url>/resource/0/child/
+
+{
+  "postgis_connection": {
+    "database": "postgis", 
+    "hostname": "localhost", 
+    "password": "secret", 
+    "username": "user"
+  }, 
+  "resource": {
+    "cls": "postgis_connection", 
+    "description": "The localhost PostGIS Connection", 
+    "display_name": "localhost", 
+    "keyname": "localhost_key", 
+    "parent": {
+      "id": 0
+    }
+  }
+}
+```
+где в POST запросе передается JSON следующего состава:
+* database - имя БД 
+* hostname - адрес БД
+* password - пароль 
+* username - логин
+* cls - тип (для группы должен быть "resource_group")
+* parent - идентификатор родительского ресурса (должен совпадать с идентификатором в адресе запроса: resource/0 - {"id":0})
+* display_name - имя подключения (**обязательно**)
+* keyname - ключ (не обязательно)
+* description - описание, можно использовать html (не обязательно)
+
 # Delete resource
 
 GUI url: http://testing.gis.to/resource/RESOURCE_NUM/delete
