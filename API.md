@@ -36,7 +36,7 @@ POST http://<ngw url>/resource/0/child/
 * keyname - ключ (не обязательно)
 * description - описание, можно использовать html (не обязательно)
 
-## PistGIS Connection
+## PostGIS Connection
 
 ```
 POST http://<ngw url>/resource/0/child/
