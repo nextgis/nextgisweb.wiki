@@ -70,6 +70,45 @@ POST http://<ngw url>/resource/0/child/
 * keyname - ключ (не обязательно)
 * description - описание, можно использовать html (не обязательно)
 
+## PostGIS Layer
+
+```
+POST http://<ngw url>/resource/0/child/
+
+{
+  "postgis_layer": {
+    "column_geom": "wkb_geometry", 
+    "column_id": "ogc_fid", 
+    "connection": {
+      "id": 31
+    }, 
+    "fields": "update", 
+    "geometry_type": null, 
+    "schema": "thematic", 
+    "srs": {
+      "id": 3857
+    }, 
+    "table": "roads"
+  }, 
+  "resource": {
+    "cls": "postgis_layer", 
+    "description": null, 
+    "display_name": "test", 
+    "keyname": null, 
+    "parent": {
+      "id": 0
+    }
+  }
+}
+```
+где в POST запросе передается JSON следующего состава:
+* cls - тип (для группы должен быть "postgis_layer")
+* parent - идентификатор родительского ресурса (должен совпадать с идентификатором в адресе запроса: resource/0 - {"id":0})
+* display_name - имя слоя
+* keyname - ключ (не обязательно)
+* description - описание, можно использовать html (не обязательно)
+TODO:
+
 # Delete resource
 
 GUI url: http://testing.gis.to/resource/RESOURCE_NUM/delete
