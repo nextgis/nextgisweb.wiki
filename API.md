@@ -107,6 +107,7 @@ POST http://<ngw url>/resource/0/child/
 * display_name - имя слоя
 * keyname - ключ (не обязательно)
 * description - описание, можно использовать html (не обязательно)
+
 TODO:
 
 # Delete resource
