@@ -129,8 +129,8 @@
 * database.user =  ngw_admin
 * database.password =
 * secret =
-* path = /home/sim/ngw/upload
-* path = /home/sim/root/ngw/data_storage
+* path = /home/sim/ngw/data/upload
+* path = /home/sim/ngw/data_storage
 
 Необходимо указывать абсолютные пути к папкам, %(here)s на данный момент не действует.
 
