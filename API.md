@@ -28,6 +28,7 @@ GET http://<ngw url>/resource/store/54
 * webmap
 * wfsserver_service
 * vector_layer
+* raster_layer
 
 # Create resource
 
