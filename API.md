@@ -54,8 +54,8 @@ of Base64, except not limited to 76 char/line
     # The authorization method and a space i.e. "Basic " is then put before 
 the encoded string.
 
-For example, if the user agent uses 'Aladdin' as the username and 'open sesame' 
-as the password then the header is formed as follows:
+For example, if the user agent uses 'Aladdin' as the username and 'open 
+sesame' as the password then the header is formed as follows:
 
 Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==
 ```
