@@ -43,17 +43,19 @@ login=<login>&password=<password>
 
 Кроме того, в каждом запросе можно передавать аутентификационные данные (HTTP AUTH).
 ```
-When the user agent wants to send the server authentication credentials it may use the Authorization header.
+When the user agent wants to send the server authentication credentials it 
+may use the Authorization header.
 
 The Authorization header is constructed as follows:
 
     # Username and password are combined into a string "username:password"
-    # The resulting string is then encoded using the RFC2045-MIME variant of Base64, 
-except not limited to 76 char/line
-    # The authorization method and a space i.e. "Basic " is then put before the encoded string.
+    # The resulting string is then encoded using the RFC2045-MIME variant 
+of Base64, except not limited to 76 char/line
+    # The authorization method and a space i.e. "Basic " is then put before 
+the encoded string.
 
-For example, if the user agent uses 'Aladdin' as the username and 'open sesame' as the password 
-then the header is formed as follows:
+For example, if the user agent uses 'Aladdin' as the username and 'open sesame' 
+as the password then the header is formed as follows:
 
 Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==
 ```
