@@ -48,10 +48,10 @@ may use the Authorization header.
 
 The Authorization header is constructed as follows:
 
-    # Username and password are combined into a string "username:password"
-    # The resulting string is then encoded using the RFC2045-MIME variant 
+    1. Username and password are combined into a string "username:password"
+    2. The resulting string is then encoded using the RFC2045-MIME variant 
 of Base64, except not limited to 76 char/line
-    # The authorization method and a space i.e. "Basic " is then put before 
+    3. The authorization method and a space i.e. "Basic " is then put before 
 the encoded string.
 
 For example, if the user agent uses 'Aladdin' as the username and 'open 
