@@ -166,9 +166,7 @@ POST http://<ngw url>/resource/0/child/
 1. Загрузка файлов
 2. Вызов POST запроса создание набора файлов
 
-
-
-1. Загрузка файлов:
+### Загрузка файлов:
 ```
 POST http://<ngw url>/file_upload/upload
 ```
@@ -214,7 +212,7 @@ filename = "имя файла"
 }
 ```
 
-2. Создание набора файлов:
+### Создание набора файлов:
 ```json
 POST http://<ngw url>/resource/0/child/
 
