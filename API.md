@@ -31,6 +31,7 @@ GET http://<ngw url>/resource/store/54
 * raster_layer
 * vector_style
 * raster_style
+* file_bucket
 
 # Authentication
 Для авторизации необходимо послать POST запрос следующего вида. 
@@ -157,6 +158,118 @@ POST http://<ngw url>/resource/0/child/
 * keyname - ключ (не обязательно)
 * description - описание, можно использовать html (не обязательно)
 
+## Vector layer
+
+## File bucket
+Создание набора файлов включает в себя 2 этапа:
+1. Загрузка файлов
+2. Вызов POST запроса создание набора файлов
+
+1. Загрузка файлов:
+```
+POST http://<ngw url>/file_upload/upload
+```
+Далее следует multipart post запрос. В запросе вводятся следующие имена параметров формы:
+name = "files[]"
+filename = "имя файла"
+
+В результате должен быть получен ответ о загрузке следующего вида:
+```json
+{
+  "upload_meta": [
+    {
+      "id": "b5c02d94-e1d7-40cf-b9c7-79bc9cca429d", 
+      "mime_type": "application/octet-stream", 
+      "name": "grunt_area_2_multipolygon.cpg", 
+      "size": 5
+    }, 
+    {
+      "id": "d8457f14-39cb-4f9d-bb00-452a381fa62e", 
+      "mime_type": "application/x-dbf", 
+      "name": "grunt_area_2_multipolygon.dbf", 
+      "size": 36607
+    }, 
+    {
+      "id": "1b0754f8-079d-4675-9367-36531da247e1", 
+      "mime_type": "application/octet-stream", 
+      "name": "grunt_area_2_multipolygon.prj", 
+      "size": 138
+    }, 
+    {
+      "id": "a34b5ab3-f3a5-4a60-835d-318e601d34df", 
+      "mime_type": "application/x-esri-shape", 
+      "name": "grunt_area_2_multipolygon.shp", 
+      "size": 65132
+    }, 
+    {
+      "id": "fb439bfa-1a63-4384-957d-ae57bb5eb67b", 
+      "mime_type": "application/x-esri-shape", 
+      "name": "grunt_area_2_multipolygon.shx", 
+      "size": 1324
+    }
+  ]
+}
+```
+
+2. Создание набора файлов:
+```
+POST http://<ngw url>/resource/0/child/
+
+{
+  "file_bucket": {
+    "files": [
+      {
+        "id": "b5c02d94-e1d7-40cf-b9c7-79bc9cca429d", 
+        "mime_type": "application/octet-stream", 
+        "name": "grunt_area_2_multipolygon.cpg", 
+        "size": 5
+      }, 
+      {
+        "id": "d8457f14-39cb-4f9d-bb00-452a381fa62e", 
+        "mime_type": "application/x-dbf", 
+        "name": "grunt_area_2_multipolygon.dbf", 
+        "size": 36607
+      }, 
+      {
+        "id": "1b0754f8-079d-4675-9367-36531da247e1", 
+        "mime_type": "application/octet-stream", 
+        "name": "grunt_area_2_multipolygon.prj", 
+        "size": 138
+      }, 
+      {
+        "id": "a34b5ab3-f3a5-4a60-835d-318e601d34df", 
+        "mime_type": "application/x-esri-shape", 
+        "name": "grunt_area_2_multipolygon.shp", 
+        "size": 65132
+      }, 
+      {
+        "id": "fb439bfa-1a63-4384-957d-ae57bb5eb67b", 
+        "mime_type": "application/x-esri-shape", 
+        "name": "grunt_area_2_multipolygon.shx", 
+        "size": 1324
+      }
+    ]
+  }, 
+  "resource": {
+    "cls": "file_bucket", 
+    "description": null, 
+    "display_name": "grunt_area", 
+    "keyname": null, 
+    "parent": {
+      "id": 0
+    }
+  }
+}
+```
+
+где в POST запросе передается JSON следующего состава:
+* cls - тип (для набора файлов должен быть "file_bucket")
+* parent - идентификатор родительского ресурса (должен совпадать с идентификатором в адресе запроса: resource/0 - {"id":0})
+* display_name - имя набора
+* keyname - ключ (не обязательно)
+* description - описание, можно использовать html (не обязательно)
+* file_bucket:files - перечень файлов входящих в набор (то что приходи в ответе при загрузке, files == upload_meta) 
+
 TODO:
 
 # Delete resource
@@ -198,7 +311,7 @@ PUT http://<ngw url>/resource/7/child/8
 
 # Change resource permissions
 
-Выполнятеся по аналогии с изменением ресурса. Обязательно необходимо передать настройки досутпа.
+Выполнятеся по аналогии с изменением ресурса. Обязательно необходимо передать настройки доступа.
 
 TODO:
 
