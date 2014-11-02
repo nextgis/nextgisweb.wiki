@@ -67,7 +67,7 @@ Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==
 
 GUI url: http://testing.gis.to/resource/0/create?cls=resource_group
 
-```
+```json
 POST http://<ngw url>/resource/0/child/
 
 {"resource":
@@ -88,7 +88,7 @@ POST http://<ngw url>/resource/0/child/
 
 ## PostGIS Connection
 
-```
+```json
 POST http://<ngw url>/resource/0/child/
 
 {
@@ -122,7 +122,7 @@ POST http://<ngw url>/resource/0/child/
 
 ## PostGIS Layer
 
-```
+```json
 POST http://<ngw url>/resource/0/child/
 
 {
@@ -212,7 +212,7 @@ filename = "имя файла"
 ```
 
 2. Создание набора файлов:
-```
+```json
 POST http://<ngw url>/resource/0/child/
 
 {
@@ -287,7 +287,7 @@ DELETE http://<ngw url>/resource/0/child/4
 
 GUI url: http://testing.gis.to/resource/RESOURCE_NUM/update
 
-```
+```json
 PUT http://<ngw url>/resource/7/child/8
 
 {"resource":
@@ -330,7 +330,7 @@ Connection: keep-alive
 ```
 # Identification
 
-```
+```json
 POST http://<ngw url>/feature_layer/identify
 
 {"srs":3857,
@@ -341,7 +341,7 @@ POST http://<ngw url>/feature_layer/identify
 
 Ответ
 
-```
+```json
 {
   "2": {
     "featureCount": 1, 
