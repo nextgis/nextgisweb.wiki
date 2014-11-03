@@ -8,105 +8,132 @@
 
 Подключить репозиторий ubuntugis ([поддерживаемые дистрибутивы](http://trac.osgeo.org/ubuntugis/wiki/SupportedDistributions)):
 
-    $ sudo apt-add-repository ppa:ubuntugis/ppa
-    $ sudo apt-get update
-    $ sudo apt-get upgrade
+```bash
+sudo apt-add-repository ppa:ubuntugis/ppa
+sudo apt-get update
+sudo apt-get upgrade
+```
 
 Установить PostgreSQL:
 
-    $ sudo apt-get install postgresql
+```bash
+sudo apt-get install postgresql
+```
 
 Создаем пользователя, который будет упомянут в качестве database.user в config.ini (см. далее):
 
-    $ sudo su postgres -c "createuser ngw_admin -P -e"
+```bash
+sudo su postgres -c "createuser ngw_admin -P -e"
+```
 
   после ввода пароля три раза говорим 'n'.
 
 Создаем базу в которую будет развернут NGW, имя базы должно быть таким же как и database.name в config.ini (см. далее):
 
-    $ sudo su postgres -c "createdb -O ngw_admin --encoding=UTF8 db_ngw"
-    $ sudo gedit /etc/postgresql/9.1/main/pg_hba.conf
+```bash
+sudo su postgres -c "createdb -O ngw_admin --encoding=UTF8 db_ngw"
+sudo gedit /etc/postgresql/9.1/main/pg_hba.conf
+```
 
 Отредактируем строку `local   all   all   peer` и приведём её к виду: `local   all   all   md5`
 
 Не забудьте перезапустить сервис базы:
 
-    $ sudo service postgresql restart
+```bash
+sudo service postgresql restart
+```
 
 Установить PostGIS:
 
-    $ sudo apt-cache search postgis
+```bash
+sudo apt-cache search postgis
+```
     
 В полученном списке найдите пакет подходящий для вашей версии PostgreSQL, его имя должно иметь вид postgresql-{version}-postgis-{version} и установите его: 
 
-    $ sudo apt-get install postgresql-9.1-postgis-2.0
-    $ sudo su - postgres -c "psql -d db_ngw -c 'CREATE EXTENSION postgis;'"
-    $ sudo su - postgres -c "psql -d db_ngw -c 'ALTER TABLE geometry_columns OWNER TO ngw_admin'"
-    $ sudo su - postgres -c "psql -d db_ngw -c 'ALTER TABLE spatial_ref_sys OWNER TO ngw_admin'"
-    $ sudo su - postgres -c "psql -d db_ngw -c 'ALTER TABLE geography_columns OWNER TO ngw_admin'"
+```bash
+sudo apt-get install postgresql-9.1-postgis-2.0
+sudo su - postgres -c "psql -d db_ngw -c 'CREATE EXTENSION postgis;'"
+sudo su - postgres -c "psql -d db_ngw -c 'ALTER TABLE geometry_columns OWNER TO ngw_admin'"
+sudo su - postgres -c "psql -d db_ngw -c 'ALTER TABLE spatial_ref_sys OWNER TO ngw_admin'"
+sudo su - postgres -c "psql -d db_ngw -c 'ALTER TABLE geography_columns OWNER TO ngw_admin'"
+```
     
   После этих операций будут созданы БД PostgreSQL с установленным в ней PostGIS и пользователь БД, который будет
   владельцем БД и таблиц `geometry_columns`, `georgaphy_columns`, `spatial_ref_sys`.
 
 Убедитесь, что функции PostGIS появились в базе:
 
-    $ psql -d db_ngw -U ngw_admin -c "SELECT PostGIS_Full_Version();"
+```bash
+psql -d db_ngw -U ngw_admin -c "SELECT PostGIS_Full_Version();"
+```
 
 ### Подготовка базового ПО
 
 Установить pip:
 
-    $ sudo apt-get install python-pip
+```bash
+sudo apt-get install python-pip
+```
 
 Установить virtualenv: 
 
-    $ sudo pip install virtualenv
+```bash
+sudo pip install virtualenv
+```
 
 Установить дополнительные инструменты: 
 
-    $ sudo apt-get install python-mapscript git libgdal-dev python-dev g++ libxml2-dev libxslt1-dev gdal-bin
+```bash
+sudo apt-get install python-mapscript git libgdal-dev python-dev g++ libxml2-dev libxslt1-dev gdal-bin
+```
 
 Для большинства случаев ключи генерировать не нужно! Это необходимо при разработке.
 
 Генерируем ключи для работы с GitHub (копируем и вставляем ключ в настройки пользователя GitHub в разделе SSH keys, https://github.com/settings/ssh):
 
-    $ mkdir ~/.ssh
-    $ cd ~/.ssh
-    $ ssh-keygen -t rsa -C "your@email.com"
-    $ cat id_rsa.pub
-    $ cd ~
+```bash
+mkdir ~/.ssh
+cd ~/.ssh
+ssh-keygen -t rsa -C "your@email.com"
+cat id_rsa.pub
+cd ~
+```
 
     
 ### Подготовка к установке NextGIS Web
 
 Создаем рабочую папку `~/ngw`:
 
-    $ mkdir ~/ngw
-    $ mkdir ~/ngw/data
-    $ mkdir ~/ngw/data/upload
-    $ mkdir ~/ngw/backup   
-    $ mkdir ~/ngw/data_storage
-    $ cd ~/ngw
+```bash
+mkdir ~/ngw
+mkdir ~/ngw/data
+mkdir ~/ngw/data/upload
+mkdir ~/ngw/backup   
+mkdir ~/ngw/data_storage
+cd ~/ngw
+```
 
 
 Клонируем репозиторий:
 
-На гитхабе рекомендуют клонировать вот так (рекомендуется):
-    $ git clone https://github.com/nextgis/nextgisweb.git
-    
-Также можно склонировать вот так:
-
-    $ git clone git@github.com:nextgis/nextgisweb.git
+```bash
+git clone https://github.com/nextgis/nextgisweb.git
+```
 
 Создаем виртуальное окружение virtualenv в папке `~/ngw/env` (папка создастся сама после выполнения команды):
 
-    $ virtualenv --no-site-packages env
+```bash
+virtualenv --no-site-packages env
+```
 
 ### Установка NextGIS Web
 
 Устанавливаем пакет NextGIS Web в режиме разработки, при этом будут установлены все необходимые пакеты:
 
-    $ env/bin/pip install -e ./nextgisweb
+```bash
+env/bin/pip install -e ./nextgisweb
+```
 
 ### Установка NextGIS Web MapServer
 
@@ -118,7 +145,9 @@
 Конфигурационный с параметрами по-умолчанию может быть создан при помощи
 команды `nextgisweb-config`:
 
-    $ env/bin/nextgisweb-config > config.ini
+```bash
+env/bin/nextgisweb-config > config.ini
+```
 
 В результате будет создан конфигурационный файл `config.ini`. В этот текcтовый
 файл нужно внести изменения в соответствии со своим окружением. Назначение
@@ -137,7 +166,9 @@
 Так же для работы команд pserve или pshell потребуется конфигурационный файл paster, 
 например `development.ini`. 
 
-    $ gedit development.ini
+```bash
+gedit development.ini
+```
 
 Содержание:
 
@@ -165,32 +196,45 @@
 
 Инициализация БД выполняется следующим образом:
 
-    $ env/bin/nextgisweb --config config.ini initialize_db
+```bash
+env/bin/nextgisweb --config config.ini initialize_db
+```
 
 В некоторых случаях, например при обновлении, может потребоваться удалить все
 существующие в БД данные и инициализировать БД повторно:
 
-    $ env/bin/nextgisweb --config config.ini initialize_db --drop
+```bash
+env/bin/nextgisweb --config config.ini initialize_db --drop
+```
 
 ### Запуск веб-сервера pserve:
 
-    $ env/bin/pserve development.ini
+```bash
+env/bin/pserve development.ini
+```
     
 Автозапуск
     
-    $ sudo nano /etc/rc.local
+```bash
+sudo nano /etc/rc.local
+```
 
-    /home/zadmin/ngw/env/bin/pserve /home/zadmin/ngw/production.ini
+Добавить строку:
 
+```bash
+/home/zadmin/ngw/env/bin/pserve /home/zadmin/ngw/production.ini
+```
     
 В промышленной эксплуатации нужно использовать не pserve, а uWSGI. Далее смотри [DEPLOY.md](https://github.com/nextgis/nextgisweb/blob/2/DEPLOY.md)
 
 ## Обновление
 
-    $ cd ~/ngw
-    $ git pull
-    $ env/bin/pip install -e nextgisweb
-    $ env/bin/nextgisweb --config config.ini initialize_db
+```bash
+cd ~/ngw
+git pull
+env/bin/pip install -e nextgisweb
+env/bin/nextgisweb --config config.ini initialize_db
+```
 
 ## Другое
 ### Авторизация
