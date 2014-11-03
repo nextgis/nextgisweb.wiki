@@ -1,4 +1,4 @@
-Эта инструкция проверена и работает в Ubuntu Server 13.10, Ubuntu Server 12.04 LTS, Ubuntu Desktop 13.04, Ubuntu Server 14.04 LTS
+Эта инструкция проверена и работает в Ubuntu Server 13.10, Ubuntu Server 12.04 LTS, Ubuntu Desktop 13.04, Ubuntu Server 14.04 LTS, 14.10
 
 ## Установка
 
@@ -227,6 +227,14 @@ sudo nano /etc/rc.local
     
 В промышленной эксплуатации нужно использовать не pserve, а uWSGI. Далее смотри [DEPLOY.md](https://github.com/nextgis/nextgisweb/blob/2/DEPLOY.md)
 
+Для проверки работоспособности наберите тут же в браузере:
+
+```
+http://0.0.0.0:6543
+```
+
+Должно открыться окно авторизации.
+
 ## Обновление
 
 ```bash
@@ -240,6 +248,6 @@ env/bin/nextgisweb --config config.ini initialize_db
 ### Авторизация
 #### Имя и пароль по умолчанию
 
-Имя: administrator
-Пароль: admin
+* Имя: administrator
+* Пароль: admin
 
