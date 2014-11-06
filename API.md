@@ -1,22 +1,22 @@
 NGW sandbox instance - try whatever you like: http://testing.gis.to
 
-# Get resource tree
-Для получения дерева ресурсов служит запрос следующего вида
-```
-GET http://<ngw url>/resource/0/child/
-```
-Запрос выполняется итерационного для всех групп ресурсов.
+# Get resource information
 
-Для полного дерева ресурсов за один запрос можно воспользоваться:
 ```
-GET http://<ngw url>/resource/store/
+GET http://<ngw url>/resource/-/child/   - корневой ресурс (список)
+GET http://<ngw url>/resource/-/child/0  - корневой ресурс (объект)
+GET http://<ngw url>/resource/0/child/   - список дочерних ресурсов ресурса 0 (список)
+GET http://<ngw url>/resource/0/child/8  - ресурс 8 (объект)
 ```
 
-Для получения полного дерева ресурсов относительно данного:
+# GET store data for Dojo trees (xhr)
+
 ```
-GET http://<ngw url>/resource/store/54
+GET http://<ngw url>/resource/store/             - плоский список всех ресурсов (список)
+GET http://<ngw url>/resource/store/8            - ресурс 8 (объект)
+GET http://<ngw url>/resource/store/?id=8        - ресурс 8 (объект), то же самое, что и предыдущий запрос
+GET http://<ngw url>/resource/store/?parent_id=8 - список дочерних объектов объекта 8
 ```
-, где 54 - идентификатор ресурса относительно которого необходимо получить дерево.
 
 # Resource types
 Типы ресурсов (cls) имеют следующий состав:
