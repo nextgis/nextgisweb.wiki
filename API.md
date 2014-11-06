@@ -15,7 +15,7 @@ GET http://<ngw url>/resource/0/child/8  - ресурс 8 (объект)
 GET http://<ngw url>/resource/store/             - плоский список всех ресурсов (список)
 GET http://<ngw url>/resource/store/8            - ресурс 8 (объект)
 GET http://<ngw url>/resource/store/?id=8        - ресурс 8 (объект), то же самое, что и предыдущий запрос
-GET http://<ngw url>/resource/store/?parent_id=8 - список дочерних объектов объекта 8
+GET http://<ngw url>/resource/store/?parent_id=8 - список дочерних объектов объекта 8 (список)
 ```
 
 # Resource types
