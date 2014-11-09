@@ -245,6 +245,7 @@ http://0.0.0.0:6543
 ```bash
 cd ~/ngw/nextgisweb
 git pull
+cd ..
 env/bin/pip install -e nextgisweb
 env/bin/nextgisweb --config config.ini initialize_db
 ```
