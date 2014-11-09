@@ -243,7 +243,7 @@ http://0.0.0.0:6543
 ## Обновление
 
 ```bash
-cd ~/ngw
+cd ~/ngw/nextgisweb
 git pull
 env/bin/pip install -e nextgisweb
 env/bin/nextgisweb --config config.ini initialize_db
