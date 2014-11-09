@@ -96,6 +96,7 @@ sudo apt-get install python-mapscript git libgdal-dev python-dev g++ libxml2-dev
 mkdir ~/.ssh
 cd ~/.ssh
 ssh-keygen -t rsa -C "your@email.com"
+ssh-add ~/.ssh/id_rsa
 cat id_rsa.pub
 cd ~
 ```
