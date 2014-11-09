@@ -101,6 +101,10 @@ cat id_rsa.pub
 cd ~
 ```
 
+Если включена двух-факторная авторизация, понадобится еще:
+
+* [Закэшировать пароль](https://help.github.com/articles/caching-your-github-password-in-git/#platform-linux)
+* [Сгенерировать access token](https://github.com/settings/applications#personal-access-tokens) и использовать его вместо пароля
     
 ### Подготовка к установке NextGIS Web
 
