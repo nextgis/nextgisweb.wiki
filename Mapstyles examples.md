@@ -1,3 +1,35 @@
+##Unique symbols for polygons
+
+```XML
+<map>
+  <layer>
+    <classitem>rayon</classitem>
+    <class>
+      <expression>"Агрызский"</expression>
+      <style>
+        <width>0.737007874016</width>
+        <outlinecolor red="0" green="0" blue="0"/>
+        <color red="80" green="24" blue="212"/>
+      </style>
+    </class>
+    <class>
+      <expression>"Азнакаевский"</expression>
+      <style>
+        <width>0.737007874016</width>
+        <outlinecolor red="0" green="0" blue="0"/>
+        <color red="73" green="210" blue="151"/>
+      </style>
+    </class>
+    ...
+    ...
+  </layer>
+</map>
+```
+
+[Preview](http://demo.nextgis.ru/ngw/resource/784/display?base=google-roadmap&bbox=5635903.5079496,7379720.8605349,5781745.3578974,7510275.3048279&styles=783), [source](http://demo.nextgis.ru/ngw/resource/783/update)
+
+![](http://m-d.me/img/ss/20141122-40g-83kb.jpg)
+
 ## OSM settlement_point
 
 ```XML
