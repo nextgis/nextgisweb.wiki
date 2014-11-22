@@ -30,6 +30,53 @@
 
 ![](http://m-d.me/img/ss/20141122-40g-83kb.jpg)
 
+##Graduated symbols for polygons (N classes)
+
+```XML
+<map>
+  <layer>
+    <class>
+      <expression>('[VALUE]' ='')</expression>
+      <style>
+        <width>0.737007874016</width>
+        <outlinecolor red="0" green="0" blue="0"/>
+        <color blue="125" green="125" red="125"/>
+      </style>
+    </class>
+    <class>
+      <expression>([VALUE] le 30)</expression>
+      <style>
+        <width>0.737007874016</width>
+        <outlinecolor red="0" green="0" blue="0"/>
+        <color blue="0" green="0" red="255"/>
+      </style>
+    </class>
+    <class>
+      <expression>([VALUE] gt 30 and [VALUE] le 60)</expression>
+      <style>
+        <width>0.737007874016</width>
+        <outlinecolor red="0" green="0" blue="0"/>
+        <color blue="0" green="255" red="255"/>
+      </style>
+    </class>
+    <class>
+      <expression>([VALUE] gt 60)</expression>
+      <style>
+        <width>0.737007874016</width>
+        <outlinecolor red="0" green="0" blue="0"/>
+        <color blue="0" green="255" red="0"/>
+      </style>
+    </class>
+  </layer>
+</map>
+```
+
+[Preview](http://demo.nextgis.ru/ngw/resource/784/display?base=google-roadmap&bbox=5635903.5079496,7379720.8605349,5781745.3578974,7510275.3048279&styles=781), [source](http://demo.nextgis.ru/ngw/resource/781/update)
+
+![](http://m-d.me/img/ss/20141122-o0i-86kb.jpg)
+
+
+
 ## OSM settlement_point
 
 ```XML
