@@ -1,3 +1,5 @@
+## OSM railway line
+
 ```XML
 <map>
   <layer>
@@ -117,7 +119,7 @@
 </map>
 ```
 
-OSM: Water polygons
+## OSM: Water polygons
 
 ```XML
 <map>
