@@ -5,6 +5,16 @@
   <layer>
     <classitem>rayon</classitem>
     <class>
+      <expression>''</expression> <!-- Default case-->
+      <style>
+        <width>10.9417322835</width>
+        <color red="179" green="146" blue="251"/>
+        <linecap>square</linecap>
+        <linejoin>bevel</linejoin>
+      </style>
+    </class>
+
+    <class>
       <expression>"Агрызский"</expression>
       <style>
         <width>0.737007874016</width>
