@@ -32,7 +32,7 @@ sudo su postgres -c "createuser ngw_admin -P -e"
 
 ```bash
 sudo su postgres -c "createdb -O ngw_admin --encoding=UTF8 db_ngw"
-sudo gedit /etc/postgresql/9.1/main/pg_hba.conf
+sudo nano /etc/postgresql/9.1/main/pg_hba.conf
 ```
 
 Отредактируем строку `local   all   all   peer` и приведём её к виду: `local   all   all   md5`
