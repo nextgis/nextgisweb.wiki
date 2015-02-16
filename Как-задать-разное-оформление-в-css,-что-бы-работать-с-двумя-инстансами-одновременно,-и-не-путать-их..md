@@ -10,7 +10,7 @@
 
 Проект ЦИТ:
 
-    .dijitTabPaneWrapper.dijitTabContainerTop-container.dijitAlignCenter
+    .dijitTabPaneWrapper.dijitTabContainerTop-container.dijitAlignCenter{background-color: #E1F5A9 !important ; }
 
 
 4. Указываем в пункте "Применить к:" - "URL начинающимися с", и URL на котором работает инстанс.
