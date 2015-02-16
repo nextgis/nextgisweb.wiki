@@ -6,11 +6,11 @@
 3. Вводим css. Пример:
 
 
-                  .content-wrapper{background-color: #E1F5A9 !important ; }
+ .content-wrapper{background-color: #E1F5A9 !important ; }
 
 Проект ЦИТ:
 
-                  .dijitTabPaneWrapper.dijitTabContainerTop-container.dijitAlignCenter
+    .dijitTabPaneWrapper.dijitTabContainerTop-container.dijitAlignCenter
 
 
 4. Указываем в пункте "Применить к:" - "URL начинающимися с", и URL на котором работает инстанс.
