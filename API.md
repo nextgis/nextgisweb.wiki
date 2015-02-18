@@ -693,7 +693,7 @@ POST http://<ngw url>/feature_layer/identify
 }
 ```
 
-### Get feature
+# Get feature
 
 ```
 http://<ngw url>/api/resource/{id}/feature/{fid} - item
