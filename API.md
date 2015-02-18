@@ -692,3 +692,9 @@ POST http://<ngw url>/feature_layer/identify
   "featureCount": 1
 }
 ```
+
+### Get feature
+
+```
+http://<ngw url>/api/resource/{id}/feature/{fid} - item
+http://<ngw url>/api/resource/{id}/feature/      - collection
