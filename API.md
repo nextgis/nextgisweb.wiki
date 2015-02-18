@@ -654,7 +654,9 @@ Connection: keep-alive
 
 {"message": "Attribute 'keyname' forbidden"}
 ```
-# Identification
+# Identification by polygon
+
+Полигон - потому что в настройках задается допуск в пикселях.
 
 ```json
 POST http://<ngw url>/feature_layer/identify
