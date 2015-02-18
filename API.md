@@ -698,3 +698,9 @@ POST http://<ngw url>/feature_layer/identify
 ```
 http://<ngw url>/api/resource/{id}/feature/{fid} - item
 http://<ngw url>/api/resource/{id}/feature/      - collection
+```
+
+```
+http://demo.nextgis.ru/ngw/api/resource/1878/feature/
+http://demo.nextgis.ru/ngw/api/resource/1878/feature/8
+```
