@@ -1,5 +1,9 @@
 NGW sandbox instance - try whatever you like: http://testing.gis.to
 
+* Ресуры https://github.com/nextgis/nextgisweb/blob/2/nextgisweb/resource/api.py
+* Feature Layer https://github.com/nextgis/nextgisweb/blob/2/nextgisweb/feature_layer/api.py
+
+
 # Get resource information
 
 ```
