@@ -68,6 +68,21 @@ sudo su - postgres -c "psql -d db_ngw -c 'ALTER TABLE geography_columns OWNER TO
 psql -d db_ngw -U ngw_admin -c "SELECT PostGIS_Full_Version();"
 ```
 
+Если вы разворачиваете систему на чистом сервере, и вам надо сделать ещё одну базу PostGIS для хранения данных, то включаем доступ к ней из сети
+
+```bash
+sudo su - postgres
+nano /etc/postgresql/9.3/main/pg_hba.conf
+делаем строку host    all     all     md5
+
+nano /etc/postgresql/9.3/main/postgresql.conf
+делаем строку listen_adress="*", и расскоментируем её.
+```
+```bash
+sudo service postgresql restart
+```
+
+
 ### Подготовка базового ПО
 
 Установить pip:
