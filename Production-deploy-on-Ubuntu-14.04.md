@@ -1,0 +1,39 @@
+## Install requrements
+## Setup DB
+## Setup NGINX
+Создаем файл с настройками:  
+`
+sudo touch /etc/nginx/sites-available/ngw.conf
+`  
+  
+содержание:  
+  
+     server {
+          listen                 6555;
+          location / {
+            uwsgi_read_timeout 600;
+            uwsgi_send_timeout 600;
+
+            include            uwsgi_params;
+            uwsgi_pass         unix:/tmp/ngw.socket;
+
+            proxy_redirect     off;
+            proxy_set_header   Host $host;
+            proxy_set_header   X-Real-IP $remote_addr;
+            proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header   X-Forwarded-Host $server_name;
+        }
+    }
+  
+
+## Setup uWSGI
+## Check
+
+## Links
+### Common
+http://habrahabr.ru/post/226419/
+
+### NGINX
+http://nginx.org/ru/docs/http/ngx_http_uwsgi_module.html#uwsgi_pass
+
+### uWSGI
