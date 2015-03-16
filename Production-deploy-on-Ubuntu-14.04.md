@@ -1,4 +1,8 @@
 ## Install requrements
+#### uWSGI
+`
+sudo apt-get install uwsgi uwsgi-plugin-python
+`
 ## Setup DB
 ## Setup NGINX
 Создаем файл с настройками:  
