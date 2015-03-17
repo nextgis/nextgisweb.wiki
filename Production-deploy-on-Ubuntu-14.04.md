@@ -1,4 +1,22 @@
 ## Install requrements
+#### Common
+    sudo apt-add-repository ppa:ubuntugis/ppa
+    sudo apt-get update
+    sudo apt-get upgrade
+
+#### Python & Pyramid & System
+    sudo apt-get install python-pip virtualenv python-mapscript git libgdal-dev python-dev g++ libxml2-dev libxslt1-dev gdal-bin
+
+
+#### Postgresql & Postgis
+    sudo apt-get install postgresql postgis
+
+
+#### nginx
+`
+sudo apt-get install nginx
+`
+
 #### uWSGI
 `
 sudo apt-get install uwsgi uwsgi-plugin-python
