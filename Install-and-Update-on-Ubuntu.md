@@ -242,7 +242,7 @@ sudo nano /etc/rc.local
 Добавить строку:
 
 ```bash
-/home/zadmin/ngw/env/bin/pserve /home/zadmin/ngw/production.ini
+/home/zadmin/ngw/env/bin/pserve --daemon  /home/zadmin/ngw/production.ini
 ```
     
 В промышленной эксплуатации нужно использовать не pserve, а uWSGI. Далее смотри [DEPLOY.md](https://github.com/nextgis/nextgisweb/blob/2/DEPLOY.md)
