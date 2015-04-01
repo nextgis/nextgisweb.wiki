@@ -11,7 +11,6 @@
 #### Postgresql & Postgis
     sudo apt-get install postgresql postgis
 
-
 #### nginx
 `
 sudo apt-get install nginx
@@ -59,3 +58,7 @@ http://habrahabr.ru/post/226419/
 http://nginx.org/ru/docs/http/ngx_http_uwsgi_module.html#uwsgi_pass
 
 ### uWSGI
+  
+### SSL
+https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-nginx-for-ubuntu-14-04
+http://habrahabr.ru/post/195808/
