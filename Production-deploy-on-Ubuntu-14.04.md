@@ -23,12 +23,12 @@ sudo apt-get install uwsgi uwsgi-plugin-python
 ## Setup DB
 ## Setup NGINX
 Создаем файл с настройками:  
-`
+```
 sudo touch /etc/nginx/sites-available/ngw.conf
-`  
+```
   
 содержание:  
-  
+```
      server {
           listen                 6555;
           location / {
@@ -45,10 +45,21 @@ sudo touch /etc/nginx/sites-available/ngw.conf
             proxy_set_header   X-Forwarded-Host $server_name;
         }
     }
-  
+```
 
 ## Setup uWSGI
+  
+
+## Setup SSL
+Convert PFX to CER
+```
+openssl pkcs12 -in domain.pfx -clcerts -nokeys -out domain.cer
+openssl pkcs12 -in domain.pfx -nocerts -nodes  -out domain.key 
+```
+
 ## Check
+  
+  
 
 ## Links
 ### Common
@@ -60,5 +71,6 @@ http://nginx.org/ru/docs/http/ngx_http_uwsgi_module.html#uwsgi_pass
 ### uWSGI
   
 ### SSL
-https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-nginx-for-ubuntu-14-04
-http://habrahabr.ru/post/195808/
+https://www.digitalocean.com/community/tutorials/how-to-create-an-ssl-certificate-on-nginx-for-ubuntu-14-04  
+http://habrahabr.ru/post/195808/  
+http://stackoverflow.com/questions/8774574/how-can-i-convert-a-pfx-certificate-file-for-use-with-apache-on-a-linux-server  
