@@ -19,8 +19,10 @@ sudo apt-get install nginx
 #### uWSGI
 `
 sudo apt-get install uwsgi uwsgi-plugin-python
-`
-## Setup DB
+`  
+
+## Get code & Setup DB  
+
 ## Setup NGINX
 Создаем файл с настройками:  
 ```
@@ -48,7 +50,36 @@ sudo touch /etc/nginx/sites-available/ngw.conf
 ```
 
 ## Setup uWSGI
-  
+```
+[app:main]
+use = egg:nextgisweb
+
+# путь к основному конфигурационному файлу
+config = /opt/ngw/config.ini
+
+# путь к конфигурационному файлу библиотеки logging
+# logging = %(here)s/logging.ini
+
+# полезные для отладки параметры
+# pyramid.reload_templates = true
+# pyramid.includes = pyramid_debugtoolbar
+
+[server:main]
+use = egg:waitress#main
+host = 0.0.0.0
+port = 6543
+
+[uwsgi]
+plugins = python
+home = /opt/ngw/env
+module = nextgisweb.uwsgiapp
+env = PASTE_CONFIG=%p
+socket = /tmp/ngw.socket
+protocol = uwsgi
+chmod-socket=777
+paste-logger = %p
+workers = 8
+```
 
 ## Setup SSL
 Convert PFX to CER
@@ -56,6 +87,9 @@ Convert PFX to CER
 openssl pkcs12 -in domain.pfx -clcerts -nokeys -out domain.cer
 openssl pkcs12 -in domain.pfx -nocerts -nodes  -out domain.key 
 ```
+
+## Set startup
+
 
 ## Check
   
