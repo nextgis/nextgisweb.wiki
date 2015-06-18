@@ -21,8 +21,34 @@ sudo apt-get install nginx
 sudo apt-get install uwsgi uwsgi-plugin-python
 `  
 
-## Get code & Setup DB  
+## Get code & Setup DB 
+`
+sudo mkdir /opt/ngw
+sudo chown ngw_admin.ngw_admin /opt/ngw
+mkdir /opt/ngw/data
+mkdir /opt/ngw/data/upload
+mkdir /opt/ngw/backup   
+mkdir /opt/ngw/data_storage
+cd /opt/ngw
+`
 
+Клонируем репозиторий:
+`
+git clone https://github.com/nextgis/nextgisweb.git
+`
+Создаем виртуальное окружение virtualenv в папке ~/ngw/env (папка создастся сама после выполнения команды):
+`
+virtualenv --no-site-packages env
+`
+
+### Установка NextGIS Web
+Устанавливаем пакет NextGIS Web в режиме разработки, при этом будут установлены все необходимые пакеты:
+`
+env/bin/pip install -e ./nextgisweb
+`
+### Установка NextGIS Web MapServer
+Установка nextgisweb_mapserver подробно описана тут.
+  
 ## Setup NGINX
 Создаем файл с настройками:  
 ```
