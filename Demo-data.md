@@ -2,29 +2,39 @@ Datasets and services for testing NGW capabilities
 
 Geographic area: Krymsk
 
-1. Vector layer 1
+Vector layer 1
+--------------
 
 Buildings
 
-1.1 MapServer style
+MapServer style
+---------------
 
 TXT file with style description.
 
-2. Vector layer 2
+Vector layer 2
+--------------
 
 Road network
 
-2.1 QGIS style
+QGIS style
+----------------------
 
 QML file
 
-3. Satellite image
+Satellite image
+------------------
 
-4. External WMS service 1
+
+External WMS service 1
+----------------------
 
 Address plan
 
-5. External WMS service 2
+http://gis-lab.info/cgi-bin/wmskrymsk?
+
+External WMS service 2
+----------------------
 
 PKK
 
