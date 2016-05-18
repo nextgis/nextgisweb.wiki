@@ -34,7 +34,7 @@ External WMS service 1
 
 * description: address plan
 * wms link: http://gis-lab.info/cgi-bin/wmskrymsk?
-* instruction: create WMS connection, create WMS layer from this connection, select annotation and polyline as layers, add WMS layer to the map
+* instruction: create WMS connection, create WMS layer from this connection, select annotation and polyline as layers, select png, add WMS layer to the map
 
 External WMS service 2
 ----------------------
