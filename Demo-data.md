@@ -1,26 +1,34 @@
 Datasets and services for testing NGW capabilities
 
-Geographic area: Krymsk
+* Geographic area: Krymsk
 
 Vector layer 1
 --------------
 
-Buildings
+* description: Buildings 
+* filename: buildings.shp 
+* source: OpenStreetMap
+* instruction: Add vector layer, Add vector style
 
 MapServer style
 ---------------
 
-TXT file with style description.
+* description: TXT file with style description.
+* filename: buildings-mapserver.txt
 
 Vector layer 2
 --------------
 
-Road network
+* description: Road network 
+* filename: highways.shp 
+* source: OpenStreetMap
+* instruction: Add vector layer, Add vector style
 
 QGIS style
 ----------------------
 
-QML file
+* description: QML file with style description.
+* filename: highways.txt
 
 Satellite image
 ------------------
