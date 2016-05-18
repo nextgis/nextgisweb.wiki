@@ -47,8 +47,11 @@ External WMS service 1
 External WMS service 2
 ----------------------
 
-PKK
+* description: 
+* wms link: http://maps.rosreestr.ru/arcgis/services/Cadastre/CadastreWMS/MapServer/WMSServer?
+* instruction: create WMS connection, create WMS layer from this connection, select all layers as layers, select png, add WMS layer to the map
 
-6. External database
+External database
+-----------------
 
 POIs
