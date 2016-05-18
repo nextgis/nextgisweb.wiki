@@ -25,13 +25,16 @@ QML file
 Satellite image
 ------------------
 
+* description: DigitalGlobe 0.5 m resolution satellite image
+* filename: panchrome-rgb.tif
+* instruction: create raster layer, create raster style, add to the map
 
 External WMS service 1
 ----------------------
 
-Address plan
-
-http://gis-lab.info/cgi-bin/wmskrymsk?
+* description: address plan
+* wms link: http://gis-lab.info/cgi-bin/wmskrymsk?
+* instruction: create WMS connection, create WMS layer from this connection, select annotation and polyline as layers, add WMS layer to the map
 
 External WMS service 2
 ----------------------
