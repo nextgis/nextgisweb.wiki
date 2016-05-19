@@ -7,7 +7,8 @@ Vector layer 1
 --------------
 
 * description: Buildings 
-* filename: buildings.shp 
+* filename: buildings.geojson
+* format: GeoJSON 
 * source: OpenStreetMap
 * instruction: Add vector layer, Add vector style
 
@@ -22,6 +23,7 @@ Vector layer 2
 
 * description: Road network 
 * filename: highways.shp 
+* format: ESRI Shape
 * source: OpenStreetMap
 * instruction: Add vector layer, Add vector style
 
