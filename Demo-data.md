@@ -16,7 +16,7 @@ MapServer style
 ---------------
 
 * description: TXT file with style description.
-* filename: buildings-mapserver.txt
+* filename: buildings-mapserver.style
 
 Vector layer 2
 --------------
