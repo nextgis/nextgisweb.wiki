@@ -47,11 +47,16 @@ External WMS service 1
 External WMS service 2
 ----------------------
 
-* description: 
+* description: Public Cadaster Map of Russia
 * wms link: http://maps.rosreestr.ru/arcgis/services/Cadastre/CadastreWMS/MapServer/WMSServer?
 * instruction: create WMS connection, create WMS layer from this connection, select all layers as layers, select png, add WMS layer to the map
 
 External database
 -----------------
-
-POIs
+* description: Topographic nomenklature - sheets
+* database link: gis-lab.info
+* database name: gen
+* credentials: guest/guest
+* layer: topo500m-rus
+* ID: gid, geom_field: geom
+* instruction: create PostGIS connection, create PostGIS layer using this connection, create MapServer style, add style layer to the map
