@@ -1,6 +1,7 @@
 Datasets and services for testing NGW capabilities
 
 * Geographic area: Krymsk
+* [Download](https://www.dropbox.com/s/3k78g4j8modka4u/ngwtestdata.zip?dl=0)
 
 Vector layer 1
 --------------
