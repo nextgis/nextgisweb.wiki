@@ -31,7 +31,16 @@ QGIS style
 ----------------------
 
 * description: QML file with style description.
-* filename: highways.txt
+* filename: highways.qml
+
+Vector layer 3
+--------------
+
+* description: City boundary
+* filename: krymsk.geojson
+* format: GeoJSON
+* source: OpenStreetMap
+* instruction: Add vector layer
 
 Satellite image
 ------------------
