@@ -46,7 +46,8 @@ Satellite image
 ------------------
 
 * description: DigitalGlobe 0.5 m resolution satellite image
-* filename: panchrome-rgb.tif
+* filename: panchrome.tif
+* format: GeoTIFF
 * instruction: create raster layer, create raster style, add to the map
 
 External WMS service 1
