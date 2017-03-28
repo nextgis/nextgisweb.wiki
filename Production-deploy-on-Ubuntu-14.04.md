@@ -112,6 +112,8 @@ Convert PFX to CER
 ```
 openssl pkcs12 -in domain.pfx -clcerts -nokeys -out domain.cer
 openssl pkcs12 -in domain.pfx -nocerts -nodes  -out domain.key 
+
+openssl pkcs12 -in name.pfx -nokeys -cacerts -out CAchain.pem
 ```
 
 ## Set startup
