@@ -20,4 +20,4 @@
 * Выполнена сборка ol-cesium с соответствующими изменениями
 * На карту NextGIS Web добавлена кнопка для перключения между 2D и 3D, сам Cesium загружается только при первом нажатии на эту кнопку
 * Создан реалальный [пример](http://dev.nextgis.com/practice2/resource/1/display), демонстрирующий переключение между 2D и 3D
-* Все изменения были только в JavaScript части, исходный код расположен в этой ветке [cesium](https://github.com/nextgis/nextgisweb/tree/cesium)
+* Все изменения были только в JavaScript части, исходный код расположен в ветке [cesium](https://github.com/nextgis/nextgisweb/tree/cesium)
