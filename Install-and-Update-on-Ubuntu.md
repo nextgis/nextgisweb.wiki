@@ -1,1 +1,0 @@
-http://docs.nextgis.ru/docs_ngweb/source/install-ubuntu.html
